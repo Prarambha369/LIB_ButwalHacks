@@ -1,28 +1,38 @@
-# Socialmedia
-Social-linker
+# Butwal Hacks – Links
 
-## Project Description
-Socialmedia is a web application designed to link and manage various social media accounts seamlessly. It is primarily built using CSS and HTML.
+Official link hub for [Butwal Hacks](https://butwalhacks.com), Nepal's developer & hackathon community.
 
-## Features
-- Link multiple social media accounts
-- Manage and organize your social media profiles
-- User-friendly interface
+Live at **https://link.butwalhacks.com/**
 
-## Getting Started
+## Stack
 
-### Prerequisites
-Ensure you have the following installed:
-- A modern web browser
+A single static `index.html` (inline CSS, no build step) deployed to GitHub Pages via
+`.github/workflows/static.yml` on every push to `main`.
 
-### Installation
-Clone the repository to your local machine:
-```bash
-git clone https://github.com/Prarambha369/socialmedia.git
+## Structure
+
 ```
-## Contributing
-1.Fork the repository
-2.Create a new branch (git checkout -b feature-branch)
-3.Commit your changes (git commit -m 'Add new feature')
-4.Push to the branch (git push origin feature-branch)
-5. Open a Pull Request
+index.html          # the page (styles inline)
+favicon.ico         # 16/32/48 px icon
+public/             # images
+  logo-192.webp       # header avatar
+  apple-touch-icon.png
+  daydream-thumb.webp # event tiles
+  hackday-thumb.webp
+  og-image.jpg        # 1200×630 social share image
+robots.txt, sitemap.xml
+llms.txt            # summary for AI answer engines (keep in sync with index.html)
+3b324d61…txt        # verification key file, do not remove
+```
+
+## Local preview
+
+Open `index.html` in a browser, or run `python3 -m http.server` and visit http://localhost:8000.
+
+## Updating
+
+- **Links / text:** edit `index.html` directly.
+- **Images:** export small derived versions from a full-size source and strip metadata, for example:
+  `magick logo-source.png -resize 192x192 -strip -quality 85 public/logo-192.webp`
+- **Structured data:** the JSON-LD organization logo is https://www.butwalhacks.com/icon-512.png (hosted on the main site), not a file in this repo.
+- If the domain changes, update the canonical URL, Open Graph/Twitter tags, JSON-LD, `robots.txt` and `sitemap.xml` together.
