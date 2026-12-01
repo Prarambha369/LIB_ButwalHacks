@@ -8,8 +8,8 @@
 
     <!-- SEO & Meta -->
     <title>Butwal Hacks Links – Free Student Hackathons in Butwal, Nepal</title>
-    <meta name="description" content="Official links for Butwal Hacks, a student-run nonprofit running free hackathons, workshops and mentorship for students in Butwal, Nepal.">
-        <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="description" content="Official links for Butwal Hacks, a student-run nonprofit running free hackathons, workshops and mentorship in Butwal, Nepal. Next up: CyberUtsav Lumbini, Jan 15–17, 2027.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://link.butwalhacks.com/">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="public/logo-192.webp" type="image/webp" sizes="192x192">
@@ -21,23 +21,23 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Butwal Hacks">
     <meta property="og:title" content="Butwal Hacks – Free Student Hackathons in Nepal">
-    <meta property="og:description" content="Join the community, see upcoming events and apply to the team. Official links from Butwal Hacks, a student-run nonprofit in Butwal, Nepal.">
+    <meta property="og:description" content="Next up: CyberUtsav Lumbini, a free 3-day student hackathon in Butwal, Jan 15–17, 2027. Official links, events and sites from Butwal Hacks, a student-run nonprofit in Nepal.">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://link.butwalhacks.com/">
-    <meta property="og:image" content="https://link.butwalhacks.com/public/og-image.jpg">
-    <meta property="og:image:secure_url" content="https://link.butwalhacks.com/public/og-image.jpg">
+    <meta property="og:image" content="https://link.butwalhacks.com/public/og-image.jpg?v=2026-12-01">
+    <meta property="og:image:secure_url" content="https://link.butwalhacks.com/public/og-image.jpg?v=2026-12-01">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Butwal Hacks emblem lit by a red light beam on a dark background">
+    <meta property="og:image:alt" content="Butwal Hacks: Mr Ballu the bear mascot waving beside the text Free hackathons, workshops and mentorship for students in Nepal, and Next up: CyberUtsav Lumbini, Jan 15–17, 2027, Butwal">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ButwalHacks">
     <meta name="twitter:title" content="Butwal Hacks – Free Student Hackathons in Nepal">
-    <meta name="twitter:description" content="Join the community, see upcoming events and apply to the team. Official links from Butwal Hacks, Butwal, Nepal.">
-    <meta name="twitter:image" content="https://link.butwalhacks.com/public/og-image.jpg">
-    <meta name="twitter:image:alt" content="Butwal Hacks emblem lit by a red light beam on a dark background">
+    <meta name="twitter:description" content="Next up: CyberUtsav Lumbini, a free student hackathon in Butwal, Jan 15–17, 2027. Official links from Butwal Hacks, Nepal.">
+    <meta name="twitter:image" content="https://link.butwalhacks.com/public/og-image.jpg?v=2026-12-01">
+    <meta name="twitter:image:alt" content="Butwal Hacks: Mr Ballu the bear mascot waving beside the text Free hackathons, workshops and mentorship for students in Nepal, and Next up: CyberUtsav Lumbini, Jan 15–17, 2027, Butwal">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -563,6 +563,76 @@
             font-size: 0.95rem;
         }
         .about-text strong { color: var(--text-primary); font-weight: 600; }
+        .about-founders { margin-top: 0.75rem; }
+
+        /* Upcoming event */
+        .upcoming-card {
+            padding: 1.25rem;
+            background: linear-gradient(180deg, rgba(220, 38, 38, 0.12), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(220, 38, 38, 0.45);
+            border-radius: 14px;
+        }
+        .upcoming-badge {
+            display: inline-block;
+            margin-bottom: 0.6rem;
+            padding: 0.2rem 0.55rem;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #fca5a5;
+            background: rgba(220, 38, 38, 0.18);
+            border-radius: 6px;
+        }
+        .upcoming-title { font-size: 1.35rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+        .upcoming-meta {
+            margin: 0.3rem 0 0.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .upcoming-actions { display: grid; gap: 0.5rem; margin-top: 1rem; }
+        .upcoming-more {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-underline-offset: 3px;
+            text-decoration-color: var(--accent-red);
+        }
+        @media (min-width: 560px) {
+            .upcoming-actions { grid-template-columns: 1fr 1fr; align-items: center; }
+        }
+
+        /* Official websites */
+        .site-list { list-style: none; display: grid; gap: 0.5rem; }
+        .site-link {
+            display: grid;
+            gap: 0.1rem;
+            padding: 0.85rem 1rem;
+            min-height: 56px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        .site-name { font-weight: 700; font-size: 0.95rem; }
+        .site-host {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #f87171;
+            overflow-wrap: anywhere;
+        }
+        .site-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.45; }
+        @media (hover: hover) {
+            .site-link:hover { background: var(--bg-hover); border-color: var(--accent-red); transform: translateY(-2px); }
+        }
+        .site-link:active { transform: scale(0.98); }
 
         .facts {
             display: grid;
@@ -674,13 +744,70 @@
             </a>
             <p class="cta-hint">Event updates, announcements &amp; opportunities</p>
 
-            <a href="https://www.butwalhacks.com/events" class="cta-secondary" target="_blank" rel="noopener noreferrer">
+            <a href="https://registration.cyberutsav.com/butwal" class="cta-secondary" target="_blank" rel="noopener noreferrer">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 3v3m8-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
                 </svg>
-                Events &amp; Registration
+                Register free: CyberUtsav Lumbini
                 <span class="sr-only">(opens in new tab)</span>
             </a>
+
+            <!-- Upcoming Events -->
+            <section aria-labelledby="upcoming-heading">
+                <h2 class="section-title" id="upcoming-heading">Upcoming Events</h2>
+                <div class="upcoming-card">
+                    <span class="upcoming-badge">Next up · Free · Registration open</span>
+                    <h3 class="upcoming-title">CyberUtsav Lumbini</h3>
+                    <p class="upcoming-meta">Jan 15–17, 2027 · Butwal, Lumbini Province (venue TBA)</p>
+                    <p class="section-copy">A free 3-day student hackathon in Butwal: the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series by Tech Gurkha Digital Services, co-organized by Butwal Hacks. Teams of 3 build across 6 tracks, and winning teams get direct entry to the Kathmandu Grand Finale.</p>
+                    <div class="upcoming-actions">
+                        <a href="https://registration.cyberutsav.com/butwal" class="apply-btn" target="_blank" rel="noopener noreferrer">
+                            Register free
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                            </svg>
+                            <span class="sr-only">(opens in new tab)</span>
+                        </a>
+                        <a href="https://cyberutsavlumbini.butwalhacks.com" class="upcoming-more" target="_blank" rel="noopener noreferrer">Tracks, schedule &amp; FAQ<span class="sr-only"> (opens in new tab)</span></a>
+                    </div>
+                </div>
+                <p class="events-more">See every event on the <a href="https://www.butwalhacks.com/events" target="_blank" rel="noopener noreferrer">events page<span class="sr-only"> (opens in new tab)</span></a></p>
+            </section>
+
+            <!-- Past Events -->
+            <section aria-labelledby="events-heading">
+                <h2 class="section-title" id="events-heading">Past Events</h2>
+                <div class="events-grid">
+                    <a href="https://hackday.butwalhacks.com" class="event-card" target="_blank" rel="noopener noreferrer">
+                        <div class="event-logo">
+                            <img src="public/hackday-thumb.webp" width="240" height="94" alt="" loading="lazy" decoding="async">
+                        </div>
+                        <div class="event-content">
+                            <div class="event-title">HackDay Butwal</div>
+                            <div class="event-desc">10-hour beginner-friendly MLH hackathon</div>
+                            <span class="event-meta">Jan 17, 2026 · Lumbini World School, Tilottama</span>
+                        </div>
+                        <svg class="chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                        <span class="sr-only">(opens in new tab)</span>
+                    </a>
+                    <a href="https://daydream.butwalhacks.com" class="event-card" target="_blank" rel="noopener noreferrer">
+                        <div class="event-logo">
+                            <img src="public/daydream-thumb.webp" width="240" height="76" alt="" loading="lazy" decoding="async">
+                        </div>
+                        <div class="event-content">
+                            <div class="event-title">Daydream Butwal</div>
+                            <div class="event-desc">Game jam for high schoolers with Hack Club</div>
+                            <span class="event-meta">Oct 10–12, 2025 · Arambha Resort, Butwal</span>
+                        </div>
+                        <svg class="chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                        <span class="sr-only">(opens in new tab)</span>
+                    </a>
+                </div>
+            </section>
 
             <!-- Applications -->
             <section aria-labelledby="applications-heading">
@@ -710,53 +837,21 @@
                 </div>
             </section>
 
-            <!-- Past Events -->
-            <section aria-labelledby="events-heading">
-                <h2 class="section-title" id="events-heading">Past Events</h2>
-                <div class="events-grid">
-                    <a href="https://daydream.butwalhacks.com" class="event-card" target="_blank" rel="noopener noreferrer">
-                        <div class="event-logo">
-                            <img src="public/daydream-thumb.webp" width="240" height="76" alt="" loading="lazy" decoding="async">
-                        </div>
-                        <div class="event-content">
-                            <div class="event-title">Daydream Butwal</div>
-                            <div class="event-desc">Teen-led game jam with Hack Club</div>
-                            <span class="event-meta">Sept 27–28, 2025 · Butwal</span>
-                        </div>
-                        <svg class="chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" />
-                        </svg>
-                        <span class="sr-only">(opens in new tab)</span>
-                    </a>
-                    <a href="https://hackday.butwalhacks.com" class="event-card" target="_blank" rel="noopener noreferrer">
-                        <div class="event-logo">
-                            <img src="public/hackday-thumb.webp" width="240" height="94" alt="" loading="lazy" decoding="async">
-                        </div>
-                        <div class="event-content">
-                            <div class="event-title">HackDay Butwal</div>
-                            <div class="event-desc">10-hour beginner-friendly MLH hackathon</div>
-                            <span class="event-meta">Jan 17, 2026 · Tilottama</span>
-                        </div>
-                        <svg class="chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" />
-                        </svg>
-                        <span class="sr-only">(opens in new tab)</span>
-                    </a>
-                </div>
-                <p class="events-more">Looking for what's next? <a href="https://www.butwalhacks.com/events" target="_blank" rel="noopener noreferrer">View all events<span class="sr-only"> (opens in new tab)</span></a></p>
+            <!-- Official websites (subdomains) -->
+            <section aria-labelledby="sites-heading">
+                <h2 class="section-title" id="sites-heading">Our Websites</h2>
+                <ul class="site-list">
+                    <li><a href="https://www.butwalhacks.com" class="site-link" target="_blank" rel="noopener noreferrer"><span class="site-name">Main website</span><span class="site-host">www.butwalhacks.com</span><span class="site-desc">Events, chapters, mentors, members and how to support us</span><span class="sr-only"> (opens in new tab)</span></a></li>
+                    <li><a href="https://cyberutsavlumbini.butwalhacks.com" class="site-link" target="_blank" rel="noopener noreferrer"><span class="site-name">CyberUtsav Lumbini</span><span class="site-host">cyberutsavlumbini.butwalhacks.com</span><span class="site-desc">Tracks, schedule and FAQ for the Jan 15–17, 2027 hackathon</span><span class="sr-only"> (opens in new tab)</span></a></li>
+                    <li><a href="https://hackday.butwalhacks.com" class="site-link" target="_blank" rel="noopener noreferrer"><span class="site-name">HackDay Butwal</span><span class="site-host">hackday.butwalhacks.com</span><span class="site-desc">Site and recap of our January 2026 one-day hackathon</span><span class="sr-only"> (opens in new tab)</span></a></li>
+                    <li><a href="https://daydream.butwalhacks.com" class="site-link" target="_blank" rel="noopener noreferrer"><span class="site-name">Daydream Butwal</span><span class="site-host">daydream.butwalhacks.com</span><span class="site-desc">Site of our 2025 game jam with Hack Club</span><span class="sr-only"> (opens in new tab)</span></a></li>
+                </ul>
             </section>
 
-            <!-- Main Website Link -->
+            <!-- Resources -->
             <section aria-labelledby="resources-heading">
                 <h2 class="section-title" id="resources-heading">Resources</h2>
                 <div class="link-list">
-                    <a href="https://www.butwalhacks.com" class="link-btn" target="_blank" rel="noopener noreferrer">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                        </svg>
-                        Main Website
-                        <span class="sr-only">(opens in new tab)</span>
-                    </a>
                     <a href="https://www.butwalhacks.com/mentors" class="link-btn" target="_blank" rel="noopener noreferrer">
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5Zm0 0v6m-5-8.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5" />
@@ -811,11 +906,12 @@
             <!-- About (answer block) -->
             <section aria-labelledby="about-heading">
                 <h2 class="section-title" id="about-heading">What is Butwal Hacks?</h2>
-                <p class="about-text"><strong>Butwal Hacks is a student-run nonprofit in Butwal, Lumbini Province, Nepal</strong>, founded in 2024. It organizes free hackathons, mini-hackathons, game jams, hands-on workshops and mentorship for students aged roughly 13–20. No fees and no prior coding experience needed. Learn more at <a href="https://www.butwalhacks.com/about" target="_blank" rel="noopener noreferrer">butwalhacks.com/about<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                <p class="about-text"><strong>Butwal Hacks is a student-run nonprofit in Butwal, Lumbini Province, Nepal</strong>. It organizes free hackathons, mini-hackathons, game jams, hands-on workshops and mentorship for students aged roughly 13–20. No fees and no prior coding experience needed.</p>
+                <p class="about-text about-founders">Founded in 2025 by <strong>Prarambha Bashyal</strong>. <strong>Rabin Chudali</strong> and <strong>Hardik</strong> later joined as co-founders. Learn more at <a href="https://www.butwalhacks.com/about" target="_blank" rel="noopener noreferrer">butwalhacks.com/about<span class="sr-only"> (opens in new tab)</span></a>.</p>
                 <ul class="facts">
                     <li><span class="fact-value">Free</span><span class="fact-label">for participants</span></li>
                     <li><span class="fact-value">13–20</span><span class="fact-label">age range</span></li>
-                    <li><span class="fact-value">2024</span><span class="fact-label">founded</span></li>
+                    <li><span class="fact-value">2025</span><span class="fact-label">founded</span></li>
                     <li><span class="fact-value">Butwal</span><span class="fact-label">Lumbini, Nepal</span></li>
                 </ul>
             </section>
@@ -824,6 +920,18 @@
             <section aria-labelledby="faq-heading">
                 <h2 class="section-title" id="faq-heading">FAQ</h2>
                 <div class="faq">
+                    <details>
+                        <summary>What is the next Butwal Hacks event?</summary>
+                        <p class="faq-answer">CyberUtsav Lumbini, a free 3-day student hackathon in Butwal on January 15–17, 2027 (venue to be announced). It is the Lumbini Provincial Chapter of CyberUtsav, co-organized by Butwal Hacks, and winning teams go straight to the Kathmandu Grand Finale. Register free at <a href="https://registration.cyberutsav.com/butwal" target="_blank" rel="noopener noreferrer">registration.cyberutsav.com/butwal<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                    </details>
+                    <details>
+                        <summary>What events has Butwal Hacks run before?</summary>
+                        <p class="faq-answer">HackDay Butwal, a beginner-friendly one-day hackathon on January 17, 2026 at Lumbini World School, Tilottama, and Daydream Butwal, a game jam for high schoolers run with Hack Club on October 10–12, 2025 at Arambha Resort, Butwal.</p>
+                    </details>
+                    <details>
+                        <summary>Who founded Butwal Hacks?</summary>
+                        <p class="faq-answer">Butwal Hacks was founded in 2025 by Prarambha Bashyal. Rabin Chudali and Hardik later joined as co-founders.</p>
+                    </details>
                     <details>
                         <summary>Are Butwal Hacks events free?</summary>
                         <p class="faq-answer">Yes. Participation is free: no membership fees and no ticket charges. Programs are funded by donations and sponsorships, tracked publicly on Open Collective.</p>
@@ -834,7 +942,7 @@
                     </details>
                     <details>
                         <summary>How do I join a hackathon in Nepal with Butwal Hacks?</summary>
-                        <p class="faq-answer">Check the <a href="https://www.butwalhacks.com/events" target="_blank" rel="noopener noreferrer">Events page<span class="sr-only"> (opens in new tab)</span></a> and register for free. Come solo or with a team; team matching is available. Follow the WhatsApp channel above to hear about new events first.</p>
+                        <p class="faq-answer">Check the <a href="https://www.butwalhacks.com/events" target="_blank" rel="noopener noreferrer">Events page<span class="sr-only"> (opens in new tab)</span></a> and register for free. For CyberUtsav Lumbini, form a team of 3 and register at registration.cyberutsav.com/butwal. Follow the WhatsApp channel above to hear about new events first.</p>
                     </details>
                     <details>
                         <summary>How can I help or volunteer?</summary>
@@ -869,7 +977,18 @@
                 "url": "https://www.butwalhacks.com",
                 "logo": "https://www.butwalhacks.com/icon-512.png",
                 "description": "A student-run nonprofit organizing free hackathons, hands-on workshops, and project-based learning for young builders in Nepal.",
-                "foundingDate": "2024",
+                "foundingDate": "2025",
+                "foundingLocation": { "@type": "Place", "name": "Butwal, Nepal" },
+                "founder": [
+                    { "@type": "Person", "@id": "https://link.butwalhacks.com/#prarambha-bashyal", "name": "Prarambha Bashyal", "jobTitle": "Founder" },
+                    { "@type": "Person", "@id": "https://link.butwalhacks.com/#rabin-chudali", "name": "Rabin Chudali", "jobTitle": "Co-founder" },
+                    { "@type": "Person", "@id": "https://link.butwalhacks.com/#hardik", "name": "Hardik", "jobTitle": "Co-founder" }
+                ],
+                "member": [
+                    { "@type": "OrganizationRole", "roleName": "Founder", "member": { "@id": "https://link.butwalhacks.com/#prarambha-bashyal" }, "startDate": "2025" },
+                    { "@type": "OrganizationRole", "roleName": "Co-founder", "member": { "@id": "https://link.butwalhacks.com/#rabin-chudali" } },
+                    { "@type": "OrganizationRole", "roleName": "Co-founder", "member": { "@id": "https://link.butwalhacks.com/#hardik" } }
+                ],
                 "address": {
                     "@type": "PostalAddress",
                     "addressLocality": "Butwal",
@@ -903,12 +1022,12 @@
                 "url": "https://link.butwalhacks.com/",
                 "description": "Official links for Butwal Hacks: community channel, events, team applications, and social profiles.",
                 "inLanguage": "en",
-                "dateModified": "2026-11-23",
+                "dateModified": "2026-12-01",
                 "about": { "@id": "https://www.butwalhacks.com/#organization" },
                 "publisher": { "@id": "https://www.butwalhacks.com/#organization" },
                 "primaryImageOfPage": {
                     "@type": "ImageObject",
-                    "url": "https://link.butwalhacks.com/public/og-image.jpg",
+                    "url": "https://link.butwalhacks.com/public/og-image.jpg?v=2026-12-01",
                     "width": 1200,
                     "height": 630
                 },
@@ -920,9 +1039,105 @@
                 }
             },
             {
+                "@type": "Hackathon",
+                "@id": "https://cyberutsavlumbini.butwalhacks.com/#event",
+                "name": "CyberUtsav Lumbini",
+                "description": "A free 3-day student hackathon in Butwal: the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series by Tech Gurkha Digital Services, co-organized by Butwal Hacks. Winning teams get direct entry to the Kathmandu Grand Finale.",
+                "startDate": "2027-01-15T09:00:00+05:45",
+                "endDate": "2027-01-17T18:00:00+05:45",
+                "eventStatus": "https://schema.org/EventScheduled",
+                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                "isAccessibleForFree": true,
+                "url": "https://cyberutsavlumbini.butwalhacks.com/",
+                "location": {
+                    "@type": "Place",
+                    "name": "Butwal, Lumbini Province, Nepal (venue TBA)",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Butwal",
+                        "addressRegion": "Lumbini Province",
+                        "addressCountry": "NP"
+                    }
+                },
+                "organizer": [
+                    { "@type": "Organization", "name": "Tech Gurkha Digital Services" },
+                    { "@id": "https://www.butwalhacks.com/#organization" }
+                ],
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "NPR",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://registration.cyberutsav.com/butwal"
+                }
+            },
+            {
+                "@type": "Hackathon",
+                "@id": "https://hackday.butwalhacks.com/#event",
+                "name": "HackDay Butwal",
+                "description": "A beginner-friendly one-day mini hackathon for students in Butwal, organized by Butwal Hacks.",
+                "startDate": "2026-01-17T08:00:00+05:45",
+                "endDate": "2026-01-17T18:30:00+05:45",
+                "eventStatus": "https://schema.org/EventScheduled",
+                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                "isAccessibleForFree": true,
+                "url": "https://hackday.butwalhacks.com/",
+                "location": {
+                    "@type": "Place",
+                    "name": "Lumbini World School",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "Tillottama-13, Madhawaliya",
+                        "addressLocality": "Butwal",
+                        "addressRegion": "Lumbini Province",
+                        "postalCode": "32903",
+                        "addressCountry": "NP"
+                    }
+                },
+                "organizer": { "@id": "https://www.butwalhacks.com/#organization" }
+            },
+            {
+                "@type": "Hackathon",
+                "@id": "https://daydream.butwalhacks.com/#event",
+                "name": "Daydream Butwal",
+                "description": "A game jam for high schoolers run with Hack Club, organized by Butwal Hacks.",
+                "startDate": "2025-10-10",
+                "endDate": "2025-10-12",
+                "eventStatus": "https://schema.org/EventScheduled",
+                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                "isAccessibleForFree": true,
+                "url": "https://daydream.butwalhacks.com/",
+                "location": {
+                    "@type": "Place",
+                    "name": "Arambha Resort",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Butwal",
+                        "addressRegion": "Lumbini Province",
+                        "addressCountry": "NP"
+                    }
+                },
+                "organizer": { "@id": "https://www.butwalhacks.com/#organization" }
+            },
+            {
                 "@type": "FAQPage",
                 "@id": "https://link.butwalhacks.com/#faq",
                 "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What is the next Butwal Hacks event?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "CyberUtsav Lumbini, a free 3-day student hackathon in Butwal on January 15–17, 2027 (venue to be announced). It is the Lumbini Provincial Chapter of CyberUtsav, co-organized by Butwal Hacks, and winning teams go straight to the Kathmandu Grand Finale. Register free at registration.cyberutsav.com/butwal." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What events has Butwal Hacks run before?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "HackDay Butwal, a beginner-friendly one-day hackathon on January 17, 2026 at Lumbini World School, Tilottama, and Daydream Butwal, a game jam for high schoolers run with Hack Club on October 10–12, 2025 at Arambha Resort, Butwal." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Who founded Butwal Hacks?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Butwal Hacks was founded in 2025 by Prarambha Bashyal. Rabin Chudali and Hardik later joined as co-founders." }
+                    },
                     {
                         "@type": "Question",
                         "name": "Are Butwal Hacks events free?",
@@ -936,7 +1151,7 @@
                     {
                         "@type": "Question",
                         "name": "How do I join a hackathon in Nepal with Butwal Hacks?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "Check the Events page at https://www.butwalhacks.com/events and register for free. Come solo or with a team; team matching is available. Follow the Butwal Hacks WhatsApp channel to hear about new events first." }
+                        "acceptedAnswer": { "@type": "Answer", "text": "Check the Events page and register for free. For CyberUtsav Lumbini, form a team of 3 and register at registration.cyberutsav.com/butwal. Follow the WhatsApp channel above to hear about new events first." }
                     },
                     {
                         "@type": "Question",
