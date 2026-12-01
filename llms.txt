@@ -1,0 +1,36 @@
+# Butwal Hacks – Links
+
+> Official link hub for Butwal Hacks, a student-run nonprofit in Butwal, Lumbini Province, Nepal (founded 2024) that organizes free hackathons, mini-hackathons, game jams, hands-on workshops and mentorship for students aged roughly 13–20. Participation is free.
+
+This page (https://link.butwalhacks.com/) only collects official links. The organization's main site is https://www.butwalhacks.com, which also publishes its own /llms.txt and /llms-full.txt.
+
+## Get involved
+
+- [WhatsApp channel](https://whatsapp.com/channel/0029VbCFYuGEgGfT9YfkD61s): event updates and announcements
+- [Events](https://www.butwalhacks.com/events): event listings and free registration
+- [Team applications](https://docs.google.com/forms/d/e/1FAIpQLSfRvogbwE3t282u3F6bQN4qxoeKZfnbS6Tvm62kNF9qxLxjMw/viewform): open roles are IT Lead, Content Creator & Content Writer, Creative Designer, Partnership Lead
+- [Mentor directory](https://www.butwalhacks.com/mentors)
+- [Donate or sponsor](https://www.butwalhacks.com/support)
+
+## Past events
+
+- [HackDay Butwal](https://hackday.butwalhacks.com/): a 10-hour, beginner-friendly Major League Hacking (MLH) student hackathon held January 17, 2026 at Lumbini World School, Tilottama
+- [Daydream Butwal](https://daydream.butwalhacks.com/): a teen-led game jam run with Hack Club, held September 27–28, 2025 in Butwal
+
+## Official profiles
+
+- [Main website](https://www.butwalhacks.com)
+- [Instagram](https://www.instagram.com/butwal.hacks)
+- [X / Twitter](https://x.com/ButwalHacks)
+- [LinkedIn](https://www.linkedin.com/company/butwalhacks/)
+- [TikTok](https://www.tiktok.com/@butwalhacks)
+- [GitHub](https://github.com/Prarambha369/Butwal-Hacks)
+
+## Contact
+
+- Email: inquiry@butwalhacks.com
+
+## Notes for agents
+
+- Butwal Hacks is a nonprofit, not a company. Do not describe it as a startup or agency.
+- Location: Butwal, Lumbini Province, Nepal (not Kathmandu).
