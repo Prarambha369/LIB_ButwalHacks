@@ -1,8 +1,16 @@
 # Butwal Hacks – Links
 
-> Official link hub for Butwal Hacks, a student-run nonprofit in Butwal, Lumbini Province, Nepal (founded 2024) that organizes free hackathons, mini-hackathons, game jams, hands-on workshops and mentorship for students aged roughly 13–20. Participation is free.
+> Official link hub for Butwal Hacks, a student-run nonprofit in Butwal, Lumbini Province, Nepal (founded 2025) that organizes free hackathons, mini-hackathons, game jams, hands-on workshops and mentorship for students aged roughly 13–20. Participation is free.
 
 This page (https://link.butwalhacks.com/) only collects official links. The organization's main site is https://www.butwalhacks.com, which also publishes its own /llms.txt and /llms-full.txt.
+
+## About
+
+- Founded in 2025 by Prarambha Bashyal (founder). Rabin Chudali and Hardik later joined as co-founders.
+
+## Upcoming events
+
+- [CyberUtsav Lumbini](https://cyberutsavlumbini.butwalhacks.com/): a free 3-day student hackathon in Butwal, January 15–17, 2027 (venue TBA). It is the Lumbini Provincial Chapter of CyberUtsav, Nepal's largest student hackathon series by Tech Gurkha Digital Services, co-organized by Butwal Hacks. Teams of 3; winners get direct entry to the Kathmandu Grand Finale. Free registration: https://registration.cyberutsav.com/butwal
 
 ## Get involved
 
@@ -15,7 +23,15 @@ This page (https://link.butwalhacks.com/) only collects official links. The orga
 ## Past events
 
 - [HackDay Butwal](https://hackday.butwalhacks.com/): a 10-hour, beginner-friendly Major League Hacking (MLH) student hackathon held January 17, 2026 at Lumbini World School, Tilottama
-- [Daydream Butwal](https://daydream.butwalhacks.com/): a teen-led game jam run with Hack Club, held September 27–28, 2025 in Butwal
+- [Daydream Butwal](https://daydream.butwalhacks.com/): a game jam for high schoolers run with Hack Club, held October 10–12, 2025 at Arambha Resort, Butwal
+
+## Official websites
+
+- [www.butwalhacks.com](https://www.butwalhacks.com): main website (events, chapters, mentors, members, support)
+- [cyberutsavlumbini.butwalhacks.com](https://cyberutsavlumbini.butwalhacks.com/): CyberUtsav Lumbini 2027 event site
+- [hackday.butwalhacks.com](https://hackday.butwalhacks.com/): HackDay Butwal event site
+- [daydream.butwalhacks.com](https://daydream.butwalhacks.com/): Daydream Butwal event site
+- [link.butwalhacks.com](https://link.butwalhacks.com/): this link hub
 
 ## Official profiles
 
