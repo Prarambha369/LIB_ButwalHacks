@@ -106,11 +106,14 @@ jobs:
           # github-pages deployment has succeeded (its pages are at least as
           # new as this commit's, so they are still worth recrawling).
           live_matches() { # $1 = commit
-            local f path stale=""
+            local f path code stale=""
             for f in sitemap.xml $(cat files.txt); do
-              git cat-file -e "$1:$f" 2>/dev/null || continue
               path=${f%index.html}
-              if ! curl -fsS "$SITE_URL/$path?cb=$(date +%s)" -o live.tmp \
+              if ! git cat-file -e "$1:$f" 2>/dev/null; then
+                # Deleted in the served commit: the live site must 404 it.
+                code=$(curl -sS -o /dev/null -w '%{http_code}' "$SITE_URL/$path?cb=$(date +%s)" || true)
+                [ "$f" != sitemap.xml ] && [ "$code" = 404 ] || stale="$stale $f(deleted)"
+              elif ! curl -fsS "$SITE_URL/$path?cb=$(date +%s)" -o live.tmp \
                  || ! git show "$1:$f" | cmp -s live.tmp -; then
                 stale="$stale $f"
               fi
