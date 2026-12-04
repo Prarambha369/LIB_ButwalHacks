@@ -9,8 +9,8 @@ Live at **https://link.butwalhacks.com/**
 A single static `index.html` (inline CSS, no build step) deployed to GitHub Pages via
 `.github/workflows/static.yml` on every push to `main`.
 
-After each deploy, `.github/workflows/indexnow.yml` waits for the new version to be live and
-submits new or changed pages to [IndexNow](https://www.indexnow.org/) (Bing, Yandex and others).
+After each successful deploy, `.github/workflows/indexnow.yml` waits for the new files to be live and
+submits pages changed since the previous deploy to [IndexNow](https://www.indexnow.org/) (Bing, Yandex and others).
 To resubmit the whole sitemap: `gh workflow run indexnow.yml --repo Prarambha369/LIB_ButwalHacks`.
 
 ## Structure

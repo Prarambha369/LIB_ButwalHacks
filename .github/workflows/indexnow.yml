@@ -1,20 +1,22 @@
 # Tells IndexNow (Bing, Yandex, Seznam, Naver, ...) about new or changed pages
-# once the GitHub Pages deploy for a push to main is live.
+# after each successful GitHub Pages deploy.
+#
+# The diff base is the previous successful github-pages deployment, not the
+# previous push, so commits whose own deploy was skipped in the Pages queue
+# are still covered by the next deploy that ships them.
 name: IndexNow
 
 on:
-  push:
-    branches: ["main"]
+  workflow_run:
+    workflows: ["Deploy static content to Pages"]
+    types: [completed]
+    branches: [main]
   # Manual run: submit every URL in sitemap.xml.
   workflow_dispatch:
 
 permissions:
   contents: read
   deployments: read
-
-concurrency:
-  group: indexnow-${{ github.ref }}
-  cancel-in-progress: false
 
 env:
   SITE_HOST: link.butwalhacks.com
@@ -23,48 +25,62 @@ env:
 
 jobs:
   submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
 
       - name: Collect URLs
         id: urls
         env:
+          GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.sha }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -euo pipefail
           sitemap_urls() { grep -oP '(?<=<loc>)[^<]+' "$1" | sed 's/[[:space:]]//g'; }
+          : > urls.txt
+          : > files.txt
 
-          full=false
-          if [ "$EVENT" != "push" ]; then
-            full=true
-          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
-               || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-            # New branch or force push: no reliable base to diff against.
-            full=true
+          base=""
+          if [ "$EVENT" = "workflow_run" ]; then
+            # Successful github-pages deployments, newest first.
+            found=false
+            for row in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=50" --jq '.[] | "\(.id):\(.sha)"'); do
+              id=${row%%:*}; sha=${row#*:}
+              ok=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=100" --jq 'map(.state) | index("success") != null')
+              [ "$ok" = "true" ] || continue
+              if [ "$found" = "false" ]; then
+                [ "$sha" = "$HEAD_SHA" ] && found=true
+              else
+                base=$sha; break
+              fi
+            done
+            echo "Deployed $HEAD_SHA, previous deployment: ${base:-none}"
           fi
 
-          : > urls.txt
-          if [ "$full" = "true" ]; then
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null \
+             || ! git merge-base --is-ancestor "$base" "$HEAD_SHA"; then
+            # Manual run, first deploy, or history rewritten: submit everything.
             sitemap_urls sitemap.xml > urls.txt
           else
             # Pages whose HTML changed (index.html -> directory URL).
-            git diff --name-only --diff-filter=AMR "$BEFORE" "$AFTER" -- '*.html' | while read -r f; do
+            git diff --name-only --diff-filter=AMR "$base" "$HEAD_SHA" -- '*.html' > files.txt
+            while read -r f; do
               case "$f" in
                 index.html) echo "$SITE_URL/" ;;
                 */index.html) echo "$SITE_URL/${f%index.html}" ;;
                 *) echo "$SITE_URL/$f" ;;
               esac
-            done >> urls.txt
+            done < files.txt >> urls.txt
             # <url> entries added or whose lastmod changed in sitemap.xml.
-            if git diff --quiet "$BEFORE" "$AFTER" -- sitemap.xml; then :; else
-              git show "$BEFORE:sitemap.xml" > old-sitemap.xml 2>/dev/null || : > old-sitemap.xml
+            if ! git diff --quiet "$base" "$HEAD_SHA" -- sitemap.xml; then
+              git show "$base:sitemap.xml" > old-sitemap.xml 2>/dev/null || : > old-sitemap.xml
               blocks() { tr -d '\n\r' < "$1" | grep -oP '<url>.*?</url>' | sed 's/[[:space:]]//g' || true; }
               comm -13 <(blocks old-sitemap.xml | sort) <(blocks sitemap.xml | sort) \
                 | grep -oP '(?<=<loc>)[^<]+' >> urls.txt || true
@@ -78,36 +94,29 @@ jobs:
           echo "URLs to submit:"; cat urls.txt
           echo "count=$(grep -c . urls.txt || true)" >> "$GITHUB_OUTPUT"
 
-      - name: Wait for the Pages deploy of this commit
-        if: steps.urls.outputs.count != '0' && github.event_name == 'push'
+      - name: Wait until the deployed files are live
+        if: steps.urls.outputs.count != '0' && github.event_name == 'workflow_run'
         env:
           GH_TOKEN: ${{ github.token }}
-          SHA: ${{ github.sha }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          for i in $(seq 1 60); do
-            id=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&sha=$SHA&per_page=1" --jq '.[0].id // empty')
-            if [ -n "$id" ]; then
-              state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=1" --jq '.[0].state // empty')
-              echo "deployment $id: ${state:-pending}"
-              case "$state" in
-                success) break ;;
-                failure|error|inactive) echo "Pages deploy did not succeed ($state)"; exit 1 ;;
-              esac
-            else
-              echo "no Pages deployment for $SHA yet"
-            fi
-            [ "$i" = 60 ] && { echo "Timed out waiting for the Pages deploy"; exit 1; }
-            sleep 15
-          done
-          # Wait until the live sitemap matches this commit (CDN cache).
+          # Live copies must match this commit (CDN cache), unless a newer
+          # deployment has already replaced it, in which case the pages are at
+          # least as new as this commit and still worth recrawling.
           for i in $(seq 1 40); do
-            if curl -fsS "$SITE_URL/sitemap.xml?cb=$(date +%s)" -o live-sitemap.xml && cmp -s live-sitemap.xml sitemap.xml; then
-              echo "Live sitemap matches this commit"; break
-            fi
-            [ "$i" = 40 ] && { echo "Live sitemap still differs; submitting anyway"; break; }
+            stale=""
+            for f in sitemap.xml $(cat files.txt); do
+              path=${f%index.html}
+              curl -fsS "$SITE_URL/$path?cb=$(date +%s)" -o live.tmp && cmp -s live.tmp "$f" || stale="$stale $f"
+            done
+            [ -z "$stale" ] && { echo "Live site matches $HEAD_SHA"; exit 0; }
+            latest=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0].sha')
+            [ "$latest" != "$HEAD_SHA" ] && { echo "Superseded by deployment of $latest"; exit 0; }
+            echo "still stale:$stale"
             sleep 15
           done
+          echo "Live site never matched $HEAD_SHA; not submitting"; exit 1
 
       - name: Check key file is live
         if: steps.urls.outputs.count != '0'
@@ -138,4 +147,4 @@ jobs:
 
       - name: Nothing to submit
         if: steps.urls.outputs.count == '0'
-        run: echo "No new or changed public pages in this push."
+        run: echo "No new or changed public pages since the previous deployment."
