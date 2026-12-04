@@ -1,0 +1,141 @@
+# Tells IndexNow (Bing, Yandex, Seznam, Naver, ...) about new or changed pages
+# once the GitHub Pages deploy for a push to main is live.
+name: IndexNow
+
+on:
+  push:
+    branches: ["main"]
+  # Manual run: submit every URL in sitemap.xml.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SITE_HOST: link.butwalhacks.com
+  SITE_URL: https://link.butwalhacks.com
+  INDEXNOW_KEY: 3b324d61001a41da9c4a841da49f1312
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect URLs
+        id: urls
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          sitemap_urls() { grep -oP '(?<=<loc>)[^<]+' "$1" | sed 's/[[:space:]]//g'; }
+
+          full=false
+          if [ "$EVENT" != "push" ]; then
+            full=true
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+               || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            # New branch or force push: no reliable base to diff against.
+            full=true
+          fi
+
+          : > urls.txt
+          if [ "$full" = "true" ]; then
+            sitemap_urls sitemap.xml > urls.txt
+          else
+            # Pages whose HTML changed (index.html -> directory URL).
+            git diff --name-only --diff-filter=AMR "$BEFORE" "$AFTER" -- '*.html' | while read -r f; do
+              case "$f" in
+                index.html) echo "$SITE_URL/" ;;
+                */index.html) echo "$SITE_URL/${f%index.html}" ;;
+                *) echo "$SITE_URL/$f" ;;
+              esac
+            done >> urls.txt
+            # <url> entries added or whose lastmod changed in sitemap.xml.
+            if git diff --quiet "$BEFORE" "$AFTER" -- sitemap.xml; then :; else
+              git show "$BEFORE:sitemap.xml" > old-sitemap.xml 2>/dev/null || : > old-sitemap.xml
+              blocks() { tr -d '\n\r' < "$1" | grep -oP '<url>.*?</url>' | sed 's/[[:space:]]//g' || true; }
+              comm -13 <(blocks old-sitemap.xml | sort) <(blocks sitemap.xml | sort) \
+                | grep -oP '(?<=<loc>)[^<]+' >> urls.txt || true
+            fi
+            # Only submit URLs that are public pages listed in the sitemap.
+            sort -u urls.txt | grep -Fxf <(sitemap_urls sitemap.xml) > urls.filtered || true
+            mv urls.filtered urls.txt
+          fi
+
+          sort -u -o urls.txt urls.txt
+          echo "URLs to submit:"; cat urls.txt
+          echo "count=$(grep -c . urls.txt || true)" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the Pages deploy of this commit
+        if: steps.urls.outputs.count != '0' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&sha=$SHA&per_page=1" --jq '.[0].id // empty')
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=1" --jq '.[0].state // empty')
+              echo "deployment $id: ${state:-pending}"
+              case "$state" in
+                success) break ;;
+                failure|error|inactive) echo "Pages deploy did not succeed ($state)"; exit 1 ;;
+              esac
+            else
+              echo "no Pages deployment for $SHA yet"
+            fi
+            [ "$i" = 60 ] && { echo "Timed out waiting for the Pages deploy"; exit 1; }
+            sleep 15
+          done
+          # Wait until the live sitemap matches this commit (CDN cache).
+          for i in $(seq 1 40); do
+            if curl -fsS "$SITE_URL/sitemap.xml?cb=$(date +%s)" -o live-sitemap.xml && cmp -s live-sitemap.xml sitemap.xml; then
+              echo "Live sitemap matches this commit"; break
+            fi
+            [ "$i" = 40 ] && { echo "Live sitemap still differs; submitting anyway"; break; }
+            sleep 15
+          done
+
+      - name: Check key file is live
+        if: steps.urls.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 20); do
+            body=$(curl -fsS --max-redirs 0 "$SITE_URL/$INDEXNOW_KEY.txt" || true)
+            [ "$(echo "$body" | tr -d '[:space:]')" = "$INDEXNOW_KEY" ] && { echo "Key file OK"; exit 0; }
+            sleep 15
+          done
+          echo "Key file $SITE_URL/$INDEXNOW_KEY.txt is not serving the key"; exit 1
+
+      - name: Submit to IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          payload=$(jq -n --arg host "$SITE_HOST" --arg key "$INDEXNOW_KEY" \
+            --arg loc "$SITE_URL/$INDEXNOW_KEY.txt" --rawfile urls urls.txt \
+            '{host:$host, key:$key, keyLocation:$loc, urlList:($urls | split("\n") | map(select(length > 0)))}')
+          echo "$payload"
+          code=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$payload")
+          echo "IndexNow responded HTTP $code"; cat response.txt || true
+          case "$code" in
+            200|202) ;;
+            *) exit 1 ;;
+          esac
+
+      - name: Nothing to submit
+        if: steps.urls.outputs.count == '0'
+        run: echo "No new or changed public pages in this push."
