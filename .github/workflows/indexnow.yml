@@ -1,0 +1,175 @@
+# Tells IndexNow (Bing, Yandex, Seznam, Naver, ...) about new or changed pages
+# after each successful GitHub Pages deploy.
+#
+# The diff base is the previous successful github-pages deployment, not the
+# previous push, so commits whose own deploy was skipped in the Pages queue
+# are still covered by the next deploy that ships them.
+name: IndexNow
+
+on:
+  workflow_run:
+    workflows: ["Deploy static content to Pages"]
+    types: [completed]
+    branches: [main]
+  # Manual run: submit every URL in sitemap.xml.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+env:
+  SITE_HOST: link.butwalhacks.com
+  SITE_URL: https://link.butwalhacks.com
+  INDEXNOW_KEY: 3b324d61001a41da9c4a841da49f1312
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Collect URLs
+        id: urls
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+          sitemap_urls() { grep -oP '(?<=<loc>)[^<]+' "$1" | sed 's/[[:space:]]//g'; }
+          : > urls.txt
+          : > files.txt
+
+          base=""
+          if [ "$EVENT" = "workflow_run" ]; then
+            # Successful github-pages deployments, newest first.
+            found=false
+            for row in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=50" --jq '.[] | "\(.id):\(.sha)"'); do
+              id=${row%%:*}; sha=${row#*:}
+              ok=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=100" --jq 'map(.state) | index("success") != null')
+              [ "$ok" = "true" ] || continue
+              if [ "$found" = "false" ]; then
+                [ "$sha" = "$HEAD_SHA" ] && found=true
+              else
+                base=$sha; break
+              fi
+            done
+            echo "Deployed $HEAD_SHA, previous deployment: ${base:-none}"
+          fi
+
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null \
+             || ! git merge-base --is-ancestor "$base" "$HEAD_SHA"; then
+            # Manual run, first deploy, or history rewritten: submit everything.
+            sitemap_urls sitemap.xml > urls.txt
+            git ls-files -- '*.html' > files.txt
+          else
+            # Pages whose HTML changed (index.html -> directory URL).
+            git diff --name-only --diff-filter=AMR "$base" "$HEAD_SHA" -- '*.html' > files.txt
+            while read -r f; do
+              case "$f" in
+                index.html) echo "$SITE_URL/" ;;
+                */index.html) echo "$SITE_URL/${f%index.html}" ;;
+                *) echo "$SITE_URL/$f" ;;
+              esac
+            done < files.txt >> urls.txt
+            # <url> entries added or whose lastmod changed in sitemap.xml.
+            if ! git diff --quiet "$base" "$HEAD_SHA" -- sitemap.xml; then
+              git show "$base:sitemap.xml" > old-sitemap.xml 2>/dev/null || : > old-sitemap.xml
+              blocks() { tr -d '\n\r' < "$1" | grep -oP '<url>.*?</url>' | sed 's/[[:space:]]//g' || true; }
+              comm -13 <(blocks old-sitemap.xml | sort) <(blocks sitemap.xml | sort) \
+                | grep -oP '(?<=<loc>)[^<]+' >> urls.txt || true
+            fi
+            # Only submit URLs that are public pages listed in the sitemap.
+            sort -u urls.txt | grep -Fxf <(sitemap_urls sitemap.xml) > urls.filtered || true
+            mv urls.filtered urls.txt
+          fi
+
+          sort -u -o urls.txt urls.txt
+          echo "URLs to submit:"; cat urls.txt
+          echo "count=$(grep -c . urls.txt || true)" >> "$GITHUB_OUTPUT"
+
+      - name: Wait until the deployed files are live
+        if: steps.urls.outputs.count != '0' && github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          # Live copies of the sitemap and changed pages must match the commit
+          # that is actually being served: this one, or a newer commit whose
+          # github-pages deployment has succeeded (its pages are at least as
+          # new as this commit's, so they are still worth recrawling).
+          live_matches() { # $1 = commit
+            local f path code stale=""
+            for f in sitemap.xml $(cat files.txt); do
+              path=${f%index.html}
+              if ! git cat-file -e "$1:$f" 2>/dev/null; then
+                # Deleted in the served commit: the live site must 404 it.
+                code=$(curl -sS -o /dev/null -w '%{http_code}' "$SITE_URL/$path?cb=$(date +%s)" || true)
+                [ "$f" != sitemap.xml ] && [ "$code" = 404 ] || stale="$stale $f(deleted)"
+              elif ! curl -fsS "$SITE_URL/$path?cb=$(date +%s)" -o live.tmp \
+                 || ! git show "$1:$f" | cmp -s live.tmp -; then
+                stale="$stale $f"
+              fi
+            done
+            [ -z "$stale" ] || { echo "stale vs ${1:0:7}:$stale"; return 1; }
+          }
+          latest_success() {
+            local row id sha ok
+            for row in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=20" --jq '.[] | "\(.id):\(.sha)"'); do
+              id=${row%%:*}; sha=${row#*:}
+              ok=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=100" --jq 'map(.state) | index("success") != null')
+              [ "$ok" = "true" ] && { echo "$sha"; return; }
+            done
+          }
+          for i in $(seq 1 40); do
+            target=$(latest_success)
+            if [ "$target" = "$HEAD_SHA" ]; then
+              live_matches "$HEAD_SHA" && { echo "Live site matches $HEAD_SHA"; exit 0; }
+            elif [ -n "$target" ] && git fetch -q origin "$target" \
+                 && git merge-base --is-ancestor "$HEAD_SHA" "$target"; then
+              live_matches "$target" && { echo "Superseded by successful deployment of $target, which is live"; exit 0; }
+            else
+              echo "Latest successful deployment (${target:-none}) is not this commit or a descendant"
+            fi
+            sleep 15
+          done
+          echo "Live site never matched a successful deployment containing $HEAD_SHA; not submitting"; exit 1
+
+      - name: Check key file is live
+        if: steps.urls.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 20); do
+            body=$(curl -fsS --max-redirs 0 "$SITE_URL/$INDEXNOW_KEY.txt" || true)
+            [ "$(echo "$body" | tr -d '[:space:]')" = "$INDEXNOW_KEY" ] && { echo "Key file OK"; exit 0; }
+            sleep 15
+          done
+          echo "Key file $SITE_URL/$INDEXNOW_KEY.txt is not serving the key"; exit 1
+
+      - name: Submit to IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          payload=$(jq -n --arg host "$SITE_HOST" --arg key "$INDEXNOW_KEY" \
+            --arg loc "$SITE_URL/$INDEXNOW_KEY.txt" --rawfile urls urls.txt \
+            '{host:$host, key:$key, keyLocation:$loc, urlList:($urls | split("\n") | map(select(length > 0)))}')
+          echo "$payload"
+          code=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$payload")
+          echo "IndexNow responded HTTP $code"; cat response.txt || true
+          case "$code" in
+            200|202) ;;
+            *) exit 1 ;;
+          esac
+
+      - name: Nothing to submit
+        if: steps.urls.outputs.count == '0'
+        run: echo "No new or changed public pages since the previous deployment."
