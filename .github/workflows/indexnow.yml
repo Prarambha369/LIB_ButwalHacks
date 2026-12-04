@@ -68,6 +68,7 @@ jobs:
              || ! git merge-base --is-ancestor "$base" "$HEAD_SHA"; then
             # Manual run, first deploy, or history rewritten: submit everything.
             sitemap_urls sitemap.xml > urls.txt
+            git ls-files -- '*.html' > files.txt
           else
             # Pages whose HTML changed (index.html -> directory URL).
             git diff --name-only --diff-filter=AMR "$base" "$HEAD_SHA" -- '*.html' > files.txt
