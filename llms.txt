@@ -14,7 +14,7 @@ This page (https://link.butwalhacks.com/) only collects official links. The orga
 
 ## Get involved
 
-- [WhatsApp channel](https://whatsapp.com/channel/0029VbCFYuGEgGfT9YfkD61s): event updates and announcements
+- [Discord](https://discord.butwalhacks.com): event updates and announcements
 - [Events](https://www.butwalhacks.com/events): event listings and free registration
 - [Team applications](https://docs.google.com/forms/d/e/1FAIpQLSfRvogbwE3t282u3F6bQN4qxoeKZfnbS6Tvm62kNF9qxLxjMw/viewform): open roles are IT Lead, Content Creator & Content Writer, Creative Designer, Partnership Lead
 - [Mentor directory](https://www.butwalhacks.com/mentors)
