@@ -23,7 +23,7 @@ public/             # images
   apple-touch-icon.png
   daydream-thumb.webp # event tiles
   hackday-thumb.webp
-  og-image.jpg        # 1200×630 social share image
+  og-image-hoodie.jpg # 1200×630 social share image
 robots.txt, sitemap.xml
 llms.txt            # summary for AI answer engines (keep in sync with index.html)
 3b324d61…txt        # IndexNow key file, do not remove or rename
